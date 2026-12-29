@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تقويم الصيام الشامل | جميع الدول العربية</title>
+<style>
+  :root {
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --primary-light: #ccfbf1;
+    --accent: #d97706;
+    --accent-light: #fef3c7;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
+    --success: #16a34a;
+    --success-light: #dcfce7;
+    --ramadan: #7c3aed;
+    --ramadan-light: #ede9fe;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding-bottom: 40px;
+  }
+  header {
+    background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%);
+    color: #fff;
+    padding: 24px 16px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  header h1 { font-size: 1.6rem; margin-bottom: 6px; }
+  header p { font-size: 0.95rem; opacity: 0.9; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 16px; }
+  
+  /* Controls Bar */
+  .controls-card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 700px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+  label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; color: var(--muted); }
+  select, input[type="number"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    background: #fff;
+    color: var(--text);
+  }
+  select:focus, input:focus { outline: 2px solid var(--primary); border-color: transparent; }
+
+  /* Countdown & Stats Banner */
+  .banner-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 768px) { .banner-grid { grid-template-columns: 1fr; } }
+  .countdown-box {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border: 1px solid #fcd34d;
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .countdown-box h3 { color: #92400e; font-size: 1rem; margin-bottom: 4px; }
+  .countdown-timer {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #b45309;
+    margin: 6px 0;
+    direction: ltr;
+    text-align: right;
+  }
+  .stats-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .progress-bar-bg {
+    width: 100%;
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 99px;
+    overflow: hidden;
+    margin: 8px 0;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--success);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  /* Navigation Tabs */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .tab-btn {
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text);
+    transition: all 0.2s;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* Buttons */
+  .btn-group { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  .btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: opacity 0.2s;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+
+  /* Filter Pills */
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .filter-pill {
+    padding: 6px 12px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    background: #fff;
+    font-size: 0.82rem;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .filter-pill.active { background: var(--primary-light); color: var(--primary-dark); border-color: var(--primary); }
+
+  /* Event Cards List */
+  .event-list { display: flex; flex-direction: column; gap: 10px; }
+  .event-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .event-card.completed { background: #f0fdf4; border-color: #86efac; }
+  .event-date { min-width: 145px; }
+  .event-date .greg { font-weight: 800; font-size: 1rem; color: var(--primary-dark); }
+  .event-date .hijri { font-size: 0.82rem; color: var(--muted); }
+  .event-info { flex: 1; min-width: 220px; }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+  .badge {
+    font-size: 0.76rem;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+  .b-mon-thu { background: var(--primary-light); color: var(--primary-dark); }
+  .b-white { background: var(--accent-light); color: #92400e; }
+  .b-ramadan { background: var(--ramadan-light); color: var(--ramadan); }
+  .b-season { background: #dbeafe; color: #1e40af; }
+  .times-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 0.83rem;
+    color: #334155;
+    background: #f1f5f9;
+    padding: 6px 10px;
+    border-radius: 8px;
+  }
+  .check-done {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+    user-select: none;
+  }
+  .event-card.completed .check-done {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+
+  /* Monthly Visual Calendar Grid */
+  .cal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+  .cal-day-name {
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 8px 4px;
+    background: #e2e8f0;
+    border-radius: 8px;
+  }
+  .cal-cell {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    min-height: 82px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: 0.8rem;
+  }
+  .cal-cell.empty { background: transparent; border: none; }
+  .cal-cell.fasting { border-color: var(--primary); background: #f0fdfa; }
+  .cal-cell.ramadan { border-color: var(--ramadan); background: #f5f3ff; }
+  .cal-cell.forbidden { border-color: var(--danger); background: var(--danger-light); }
+  .cal-top { display: flex; justify-content: space-between; font-weight: 700; }
+  .cal-hijri { font-size: 0.7rem; color: var(--muted); }
+  .cal-tag {
+    font-size: 0.68rem;
+    padding: 2px 4px;
+    border-radius: 4px;
+    margin-top: 4px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  @media (max-width: 600px) {
+    .cal-cell { min-height: 68px; padding: 4px; }
+    .cal-tag { font-size: 0.6rem; }
+  }
+
+  /* Adhkar Section */
+  .dua-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-right: 4px solid var(--primary);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .dua-card h4 { color: var(--primary-dark); margin-bottom: 8px; font-size: 1.05rem; }
+  .dua-text { font-size: 1.05rem; font-weight: 600; color: #1e293b; margin-bottom: 6px; }
+  .dua-source { font-size: 0.8rem; color: var(--muted); }
+
+  /* Reminder Settings */
+  .checkbox-row { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; }
+  .checkbox-row label { display: flex; align-items: center; gap: 6px; color: var(--text); cursor: pointer; }
+  .hidden { display: none; }
+  footer { text-align: center; margin-top: 28px; font-size: 0.82rem; color: var(--muted); }
+
+  /* V6: optional dark theme */
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --bg:#0f172a; --card:#1e293b; --text:#f1f5f9; --muted:#cbd5e1;
+    --border:#475569; --primary:#5eead4; --primary-dark:#99f6e4;
+    --primary-light:#134e4a; --accent-light:#422006;
+    --danger-light:#450a0a; --ramadan-light:#2e1065; --ramadan:#d8b4fe;
+  }
+  html[data-theme="dark"] :is(select,input[type="number"],.filter-pill,.check-done,.cal-cell) {
+    background:var(--card); color:var(--text);
+  }
+  html[data-theme="dark"] :is(.times-row,.cal-day-name) {background:#334155;color:#f1f5f9}
+  html[data-theme="dark"] :is(.dua-text,.event-date .greg,.dua-card h4) {color:var(--primary-dark)}
+  html[data-theme="dark"] .countdown-box {background:#422006;color:#fef3c7;border-color:#a16207}
+  html[data-theme="dark"] .event-card.completed,html[data-theme="dark"] .cal-cell.fasting {background:#134e4a}
+  html[data-theme="dark"] .cal-cell.ramadan {background:#2e1065}
+  html[data-theme="dark"] .cal-cell.forbidden {background:#450a0a}
+  html[data-theme="dark"] .b-white {color:#fde68a}
+  html[data-theme="dark"] .b-season {background:#1e3a8a;color:#dbeafe}
+  .v6-tools {display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .v6-tools button {border:1px solid var(--border);background:var(--card);color:var(--text);
+    padding:9px 14px;border-radius:10px;cursor:pointer;font:inherit}
+  .v6-tools button:focus-visible {outline:2px solid var(--primary)}
+  #locationStatus {font-size:.85rem;color:var(--muted)}
+
+</style>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#0f766e">
+<link rel="apple-touch-icon" href="./icon-192.png">
+</head>
+<body>
+
+<header>
+  <h1>تقويم ومواقيت الصيام الشامل</h1>
+  <label for="yearSelect">السنة الميلادية</label> <select id="yearSelect" aria-label="السنة الميلادية"></select>
+  <p>1448 – 1449 هـ | يشمل جميع الدول العربية ومدنها الرئيسية مع تنزيل تذكيرات التقويم</p>
+</header>
+
+<div class="container">
+  <div class="v6-tools">
+    <button type="button" id="apkDownload" aria-describedby="apkStatus" style="display:inline-flex;align-items:center;gap:8px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>
+      تحميل تطبيق Android (APK)
+    </button>
+    <span id="apkStatus" role="status" aria-live="polite"></span>
+    <button type="button" id="themeToggle" aria-pressed="false">الوضع الليلي</button>
+    <button type="button" id="locateCity">أقرب مدينة لموقعي</button>
+    <span id="locationStatus" role="status" aria-live="polite"></span>
+  </div>
+  <!-- Location & Export Controls -->
+  <div class="controls-card">
+    <div class="grid-3">
+      <div>
+        <label for="countrySelect">الدولة العربية</label>
+        <select id="countrySelect"></select>
+      </div>
+      <div>
+        <label for="citySelect">المدينة</label>
+        <select id="citySelect"></select>
+      </div>
+      <div>
+        <label for="suhoorMins">تنبيه السحور (قبل الفجر بالدقائق)</label>
+        <input type="number" id="suhoorMins" value="60" min="10" max="180" step="5">
+      </div>
+    </div>
+
+    <div class="checkbox-row">
+      <label><input type="checkbox" id="alarmIsha" checked> تذكير ليلة الصيام (وقت العشاء)</label>
+      <label><input type="checkbox" id="alarmSuhoor" checked> تذكير السحور (قبل الفجر)</label>
+      <label><input type="checkbox" id="alarmIftar"> تذكير الإفطار (وقت المغرب)</label>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="downloadICS()">📅 تنزيل ملف التقويم (.ics) للهاتف</button>
+      <button class="btn btn-accent" onclick="downloadCSV()">📊 تصدير جدول البيانات (.csv)</button>
+      <button class="btn btn-outline" onclick="window.print()">🖨️ طباعة الجدول</button>
+    </div>
+  </div>
+
+  <!-- Live Countdown & Progress Tracker -->
+  <div class="banner-grid">
+    <div class="countdown-box">
+      <h3 id="nextEventTitle">أقرب موعد صيام قادم</h3>
+      <div class="countdown-timer" id="countdownDisplay">-- : -- : --</div>
+      <div id="nextEventDetails" style="font-size: 0.85rem; color: #78350f;">جاري الحساب...</div>
+    </div>
+    <div class="stats-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:0.95rem;">سجل إنجاز الصيام</strong>
+        <span id="progressText" style="font-weight:800; color:var(--success);">0 / 0 يوم (0%)</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+      <div style="font-size:0.8rem; color:var(--muted);">يُحفظ تقدمك تلقائياً على جهازك حتى بدون إنترنت.</div>
+    </div>
+  </div>
+
+  <section class="controls-card" aria-label="الاستعداد لرمضان" style="padding:14px; margin-bottom:14px;">
+    <strong>🌙 العد التنازلي لرمضان</strong>
+    <p id="ramadanStatus" aria-live="polite">جاري الحساب...</p>
+    <small style="color:var(--muted)">التاريخ الهجري تقديري وقد يختلف حسب رؤية الهلال.</small>
+  </section>
+
+  <section class="controls-card" style="padding:14px; margin-bottom:14px;" aria-label="إحصائيات الصيام">
+    <strong>📊 إحصائيات الصيام</strong>
+    <div style="margin:10px 0; display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+      <label for="statsMonth">الشهر:</label>
+      <select id="statsMonth"></select>
+    </div>
+    <p id="monthlyStats" aria-live="polite"></p>
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="monthlyBar"></div></div>
+    <p id="yearlyStats"></p>
+    <p id="milestoneStats"></p>
+    <small style="color:var(--muted)">الإحصائيات مبنية على أيام الصيام المدرجة في التقويم، وليست حكماً على العبادة.</small>
+  </section>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('list', this)">📋 قائمة مواعيد الصيام</button>
+    <button class="tab-btn" onclick="switchTab('calendar', this)">🗓️ التقويم الشهري المزدوج</button>
+    <button class="tab-btn" onclick="switchTab('adhkar', this)">🤲 أدعية وأذكار الصيام</button>
+  </div>
+
+  <!-- TAB 1: LIST VIEW -->
+  <div id="tab-list">
+    <div class="controls-card" style="padding:12px;">
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div>
+          <label for="monthFilter">تصفية حسب الشهر الميلادي</label>
+          <select id="monthFilter" onchange="renderList()">
+            <option value="all">جميع أشهر السنة</option>
+            <option value="1">يناير (جانفي) </option>
+            <option value="2">فبراير (فيفري) </option>
+            <option value="3">مارس </option>
+            <option value="4">أبريل (أفريل) </option>
+            <option value="5">مايو (ماي) </option>
+            <option value="6">يونيو (جوان) </option>
+            <option value="7">يوليو (جويلية) </option>
+            <option value="8">أغسطس (أوت) </option>
+            <option value="9">سبتمبر </option>
+            <option value="10">أكتوبر </option>
+            <option value="11">نوفمبر </option>
+            <option value="12">ديسمبر </option>
+          </select>
+        </div>
+        <div>
+          <label>نوع الصيام</label>
+          <div class="filters" style="margin-bottom:0;">
+            <button class="filter-pill active" data-type="all" onclick="setTypeFilter('all', this)">الكل</button>
+            <button class="filter-pill" data-type="monthu" onclick="setTypeFilter('monthu', this)">الاثنين والخميس</button>
+            <button class="filter-pill" data-type="white" onclick="setTypeFilter('white', this)">الأيام البيض</button>
+            <button class="filter-pill" data-type="ramadan" onclick="setTypeFilter('ramadan', this)">رمضان</button>
+            <button class="filter-pill" data-type="season" onclick="setTypeFilter('season', this)">المواسم السنوية</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="event-list" id="eventList"></div>
+  </div>
+
+  <!-- TAB 2: MONTHLY GRID VIEW -->
+  <div id="tab-calendar" class="hidden">
+    <div class="controls-card">
+      <div class="cal-header">
+        <button class="btn btn-outline" onclick="changeCalMonth(-1)">◀ الشهر السابق</button>
+        <h3 id="calMonthTitle">يناير 2027</h3>
+        <button class="btn btn-outline" onclick="changeCalMonth(1)">الشهر التالي ▶</button>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; font-size:0.78rem; margin-bottom:10px;">
+        <span>🟩 صيام تطوع (اثنين/خميس/بيض/مواسم)</span>
+        <span>🟪 شهر رمضان المبارك</span>
+        <span>🟥 أيام يحرم صيامها (العيدين والتشريق)</span>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+  </div>
+
+  <!-- TAB 3: ADHKAR & DUAS -->
+  <div id="tab-adhkar" class="hidden">
+    <div class="dua-card">
+      <h4>دعاء الإفطار عند غروب الشمس</h4>
+      <div class="dua-text">«ذَهَبَ الظَّمَأُ، وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ»</div>
+      <div class="dua-source">رواه أبو داود — ويُستحب الدعاء بما شاء الصائم عند فطره فإن للصائم دعوة لا تُرد.</div>
+    </div>
+    <div class="dua-card">
+      <h4>نية الصيام والسحور</h4>
+      <div class="dua-text">النية محلها القلب (العزم على صيام الغد طاعةً لله)، ويُشترط تبييتها من الليل لصيام الفريضة (رمضان والقضاء)، بينما يصح صيام التطوع بنية من النهار قبل الزوال ما لم يتناول مفطراً.</div>
+      <div class="dua-source">قال ﷺ: «تَسَحَّرُوا فَإِنَّ فِي السَّحُورِ بَرَكَةً» — متفق عليه.</div>
+    </div>
+    <div class="dua-card">
+      <h4>دعاء ليلة القدر والعشر الأواخر</h4>
+      <div class="dua-text">«اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي»</div>
+      <div class="dua-source">رواه الترمذي — يُكثر منه في العشر الأواخر من رمضان وليالي الوتر.</div>
+    </div>
+    <div class="dua-card">
+      <h4>فضل صيام التطوع في السنة النبوية</h4>
+      <div class="dua-text">
+        • <strong>الاثنين والخميس:</strong> «تُعْرَضُ الأَعْمَالُ يَوْمَ الاِثْنَيْنِ وَالْخَمِيسِ فَأُحِبُّ أَنْ يُعْرَضَ عَمَلِي وَأَنَا صَائِمٌ».<br>
+        • <strong>الأيام البيض (13، 14، 15):</strong> «صِيَامُ ثَلاَثَةِ أَيَّامٍ مِنْ كُلِّ شَهْرٍ صِيَامُ الدَّهْرِ».<br>
+        • <strong>الست من شوال:</strong> «مَنْ صَامَ رَمَضَانَ ثُمَّ أَتْبَعَهُ سِتًّا مِنْ شَوَّالٍ كَانَ كَصِيَامِ الدَّهْرِ».<br>
+        • <strong>يوم عرفة (9 ذو الحجة):</strong> «يُكَفِّرُ السَّنَةَ الْمَاضِيَةَ وَالْبَاقِيَةَ».<br>
+        • <strong>يوم عاشوراء (10 محرم):</strong> «يُكَفِّرُ السَّنَةَ الْمَاضِيَةَ».
+      </div>
+      <div class="dua-source">أحاديث صحيحة في الصحيحين والسنن.</div>
+    </div>
+  </div>
+
+  <footer>
+    ملاحظة شرعية: التواريخ الهجرية تقديرية حسب التقويم الحسابي، وقد تتقدم أو تتأخر بيوم واحد حسب الرؤية الشرعية للهلال في كل بلد.
+  </footer>
+</div>
+
+<script>
+// 1. All 22 Arab Countries & Major Cities Database
+const ARAB_DATA = [
+  { country: "الجزائر", zone: "Africa/Algiers", tz: 1, fajr: 18, isha: 17, cities: [
+    { name: "الجزائر العاصمة", lat: 36.7538, lon: 3.0588 },
+    { name: "وهران", lat: 35.6971, lon: -0.6308 },
+    { name: "قسنطينة", lat: 36.3650, lon: 6.6147 },
+    { name: "عنابة", lat: 36.9000, lon: 7.7667 },
+    { name: "ورقلة", lat: 31.9493, lon: 5.3250 },
+    { name: "تمنراست", lat: 22.7850, lon: 5.5228 },
+    { name: "البليدة", lat: 36.4700, lon: 2.8300 },
+    { name: "تيزي وزو", lat: 36.7118, lon: 4.0459 },
+    { name: "سطيف", lat: 36.1911, lon: 5.4137 },
+    { name: "بجاية", lat: 36.7509, lon: 5.0567 },
+    { name: "تلمسان", lat: 34.8783, lon: -1.3150 },
+    { name: "باتنة", lat: 35.5559, lon: 6.1741 },
+    { name: "الجلفة", lat: 34.6700, lon: 3.2630 },
+    { name: "بسكرة", lat: 34.8504, lon: 5.7281 },
+    { name: "الشلف", lat: 36.1653, lon: 1.3344 },
+    { name: "غرداية", lat: 32.4909, lon: 3.6735 },
+    { name: "أدرار", lat: 27.8743, lon: -0.2939 },
+    { name: "الوادي", lat: 33.3683, lon: 6.8674 }
+  ]},
+  { country: "السعودية", zone: "Asia/Riyadh", tz: 3, fajr: 18.5, isha: 18.5, cities: [
+    { name: "مكة المكرمة", lat: 21.4225, lon: 39.8262 },
+    { name: "المدينة المنورة", lat: 24.4672, lon: 39.6111 },
+    { name: "الرياض", lat: 24.7136, lon: 46.6753 },
+    { name: "جدة", lat: 21.4858, lon: 39.1925 },
+    { name: "الدمام", lat: 26.4207, lon: 50.0888 }
+  ]},
+  { country: "مصر", zone: "Africa/Cairo", tz: 2, fajr: 19.5, isha: 17.5, cities: [
+    { name: "القاهرة", lat: 30.0444, lon: 31.2357 },
+    { name: "الإسكندرية", lat: 31.2001, lon: 29.9187 },
+    { name: "أسوان", lat: 24.0889, lon: 32.8998 }
+  ]},
+  { country: "المغرب", zone: "Africa/Casablanca", tz: 1, fajr: 19, isha: 17, cities: [
+    { name: "الرباط", lat: 34.0209, lon: -6.8416 },
+    { name: "الدار البيضاء", lat: 33.5731, lon: -7.5898 },
+    { name: "فاس", lat: 34.0181, lon: -5.0078 },
+    { name: "مراكش", lat: 31.6295, lon: -7.9811 }
+  ]},
+  { country: "تونس", zone: "Africa/Tunis", tz: 1, fajr: 18, isha: 18, cities: [
+    { name: "تونس العاصمة", lat: 36.8065, lon: 10.1815 },
+    { name: "صفاقس", lat: 34.7406, lon: 10.7603 }
+  ]},
+  { country: "الإمارات", zone: "Asia/Dubai", tz: 4, fajr: 18.2, isha: 18.2, cities: [
+    { name: "أبوظبي", lat: 24.4539, lon: 54.3773 },
+    { name: "دبي", lat: 25.2048, lon: 55.2708 },
+    { name: "الشارقة", lat: 25.3463, lon: 55.4209 }
+  ]},
+  { country: "قطر", zone: "Asia/Qatar", tz: 3, fajr: 18, isha: 18, cities: [
+    { name: "الدوحة", lat: 25.2854, lon: 51.5310 }
+  ]},
+  { country: "الكويت", zone: "Asia/Kuwait", tz: 3, fajr: 18, isha: 17.5, cities: [
+    { name: "مدينة الكويت", lat: 29.3759, lon: 47.9774 }
+  ]},
+  { country: "البحرين", zone: "Asia/Bahrain", tz: 3, fajr: 18, isha: 18, cities: [
+    { name: "المنامة", lat: 26.2285, lon: 50.5860 }
+  ]},
+  { country: "عُمان", zone: "Asia/Muscat", tz: 4, fajr: 18, isha: 18, cities: [
+    { name: "مسقط", lat: 23.5880, lon: 58.3829 },
+    { name: "صلالة", lat: 17.0151, lon: 54.0924 }
+  ]},
+  { country: "الأردن", zone: "Asia/Amman", tz: 3, fajr: 18, isha: 18, cities: [
+    { name: "عمّان", lat: 31.9454, lon: 35.9284 },
+    { name: "إربد", lat: 32.5568, lon: 35.8469 }
+  ]},
+  { country: "فلسطين", zone: "Asia/Gaza", tz: 2, fajr: 18, isha: 18, cities: [
+    { name: "القدس", lat: 31.7683, lon: 35.2137 },
+    { name: "غزة", lat: 31.5017, lon: 34.4668 },
+    { name: "نابلس", lat: 32.2211, lon: 35.2544 }
+  ]},
+  { country: "لبنان", zone: "Asia/Beirut", tz: 2, fajr: 18, isha: 18, cities: [
+    { name: "بيروت", lat: 33.8938, lon: 35.5018 },
+    { name: "طرابلس", lat: 34.4367, lon: 35.8497 }
+  ]},
+  { country: "سوريا", zone: "Asia/Damascus", tz: 3, fajr: 18, isha: 18, cities: [
+    { name: "دمشق", lat: 33.5138, lon: 36.2765 },
+    { name: "حلب", lat: 36.2021, lon: 37.1343 }
+  ]},
+  { country: "العراق", zone: "Asia/Baghdad", tz: 3, fajr: 18, isha: 18, cities: [
+    { name: "بغداد", lat: 33.3152, lon: 44.3661 },
+    { name: "البصرة", lat: 30.5085, lon: 47.7804 },
+    { name: "أربيل", lat: 36.1911, lon: 44.0092 }
+  ]},
+  { country: "اليمن", zone: "Asia/Aden", tz: 3, fajr: 18, isha: 18, cities: [
+    { name: "صنعاء", lat: 15.3694, lon: 44.1910 },
+    { name: "عدن", lat: 12.7855, lon: 45.0187 }
+  ]},
+  { country: "ليبيا", zone: "Africa/Tripoli", tz: 2, fajr: 18, isha: 18, cities: [
+    { name: "طرابلس", lat: 32.8872, lon: 13.1913 },
+    { name: "بنغازي", lat: 32.1194, lon: 20.0868 }
+  ]},
+  { country: "السودان", zone: "Africa/Khartoum", tz: 2, fajr: 18, isha: 18, cities: [
+    { name: "الخرطوم", lat: 15.5007, lon: 32.5599 }
+  ]},
+  { country: "موريتانيا", zone: "Africa/Nouakchott", tz: 0, fajr: 18, isha: 18, cities: [
+    { name: "نواكشوط", lat: 18.0735, lon: -15.9582 }
+  ]},
+  { country: "الصومال", zone: "Africa/Mogadishu", tz: 3, fajr: 18, isha: 18, cities: [
+    { name: "مقديشو", lat: 2.0469, lon: 45.3182 }
+  ]},
+  { country: "جيبوتي", zone: "Africa/Djibouti", tz: 3, fajr: 18, isha: 18, cities: [
+    { name: "جيبوتي", lat: 11.5721, lon: 43.1456 }
+  ]},
+  { country: "جزر القمر", zone: "Indian/Comoro", tz: 3, fajr: 18, isha: 18, cities: [
+    { name: "موروني", lat: -11.7172, lon: 43.2473 }
+  ]}
+];
+
+// IANA time zones: offset for the selected local calendar date.
+const zoneFormatters = new Map();
+function zoneOffsetAt(ms, zone) {
+  if (!zoneFormatters.has(zone)) zoneFormatters.set(zone, new Intl.DateTimeFormat("en-GB", {
+    timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+  }));
+  const parts = Object.fromEntries(zoneFormatters.get(zone).formatToParts(new Date(ms))
+    .filter(p => p.type !== "literal").map(p => [p.type, Number(p.value)]));
+  return (Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second) - Math.floor(ms / 1000) * 1000) / 3600000;
+}
+function localDateUTC(date, minutes, loc) {
+  const wall = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), 0, minutes);
+  let instant = wall - loc.tz * 3600000;
+  for (let i = 0; i < 4; i++) {
+    const next = wall - zoneOffsetAt(instant, loc.zone) * 3600000;
+    if (next === instant) break;
+    instant = next;
+  }
+  return instant;
+}
+function prayerTimesFor(date, loc) {
+  const noon = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), 12);
+  const offset = zoneOffsetAt(noon, loc.zone);
+  return calcPrayerTimes(date, loc.lat, loc.lon, offset, loc.fajrAngle, loc.ishaAngle);
+}
+
+// 2. Astronomical Prayer Times Calculator
+function calcPrayerTimes(dateObj, lat, lon, tz, fajrAngle, ishaAngle) {
+  const startOfYear = new Date(Date.UTC(dateObj.getFullYear(), 0, 1));
+  const currentUTC = Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+  const n = Math.floor((currentUTC - startOfYear) / 86400000) + 1;
+
+  const daysInYear = (Date.UTC(dateObj.getFullYear() + 1, 0, 1) - Date.UTC(dateObj.getFullYear(), 0, 1)) / 86400000;
+  const gamma = (2 * Math.PI / daysInYear) * (n - 1);
+  const eqtime = 229.18 * (0.000075 + 0.001868 * Math.cos(gamma) - 0.032077 * Math.sin(gamma)
+    - 0.014615 * Math.cos(2 * gamma) - 0.040849 * Math.sin(2 * gamma));
+  const decl = 0.006918 - 0.399912 * Math.cos(gamma) + 0.070257 * Math.sin(gamma)
+    - 0.006758 * Math.cos(2 * gamma) + 0.000907 * Math.sin(2 * gamma)
+    - 0.002697 * Math.cos(3 * gamma) + 0.00148 * Math.sin(3 * gamma);
+
+  const latRad = lat * Math.PI / 180;
+  const snoon = 720 - 4 * lon - eqtime + tz * 60;
+
+  function hourAngle(angleDeg) {
+    const zenith = (90 + angleDeg) * Math.PI / 180;
+    let cosHa = (Math.cos(zenith) / (Math.cos(latRad) * Math.cos(decl))) - Math.tan(latRad) * Math.tan(decl);
+    cosHa = Math.max(-1, Math.min(1, cosHa));
+    return Math.acos(cosHa) * 180 / Math.PI;
+  }
+
+  const fajrMins = Math.round(snoon - 4 * hourAngle(fajrAngle));
+  const maghribMins = Math.round(snoon + 4 * hourAngle(0.833));
+  const ishaMins = Math.round(snoon + 4 * hourAngle(ishaAngle));
+
+  return { fajr: fajrMins, maghrib: maghribMins, isha: ishaMins };
+}
+
+function fmtMins(m) {
+  let mins = ((m % 1440) + 1440) % 1440;
+  const hh = String(Math.floor(mins / 60)).padStart(2, '0');
+  const mm = String(mins % 60).padStart(2, '0');
+  return `${hh}:${mm}`;
+}
+
+// 3. Build 2027 Fasting Events & Hijri Calendar Mapping
+const ARABIC_DAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+const ARABIC_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+
+// Hijri Month Starts in 2027 (Astronomical approximation for 1448-1449 AH)
+const HIJRI_STARTS = [
+  { date: "2026-12-11", month: "رجب", year: 1448 },
+  { date: "2027-01-09", month: "شعبان", year: 1448 },
+  { date: "2027-02-08", month: "رمضان", year: 1448 },
+  { date: "2027-03-09", month: "شوال", year: 1448 },
+  { date: "2027-04-08", month: "ذو القعدة", year: 1448 },
+  { date: "2027-05-07", month: "ذو الحجة", year: 1448 },
+  { date: "2027-06-06", month: "محرم", year: 1449 },
+  { date: "2027-07-05", month: "صفر", year: 1449 },
+  { date: "2027-08-04", month: "ربيع الأول", year: 1449 },
+  { date: "2027-09-02", month: "ربيع الآخر", year: 1449 },
+  { date: "2027-10-02", month: "جمادى الأولى", year: 1449 },
+  { date: "2027-10-31", month: "جمادى الآخرة", year: 1449 },
+  { date: "2027-11-30", month: "رجب", year: 1449 },
+  { date: "2027-12-29", month: "شعبان", year: 1449 }
+];
+
+function getHijriDate(dateStr) {
+  if (!dateStr.startsWith("2027-")) {
+    const fmt = new Intl.DateTimeFormat("en-u-ca-islamic-civil", {year:"numeric", month:"numeric", day:"numeric", timeZone:"UTC"});
+    const parts = Object.fromEntries(fmt.formatToParts(new Date(dateStr + "T12:00:00Z")).map(p => [p.type, p.value]));
+    const months = ["محرم", "صفر", "ربيع الأول", "ربيع الآخر", "جمادى الأولى", "جمادى الآخرة", "رجب", "شعبان", "رمضان", "شوال", "ذو القعدة", "ذو الحجة"];
+    const day = Number(parts.day), year = Number(parts.year), month = months[Number(parts.month)-1];
+    return {day, month, year, label: `${day} ${month} ${year} هـ`};
+  }
+  let chosen = HIJRI_STARTS[0];
+  for (const h of HIJRI_STARTS) {
+    if (dateStr >= h.date) chosen = h;
+    else break;
+  }
+  const d1 = new Date(chosen.date + "T00:00:00Z");
+  const d2 = new Date(dateStr + "T00:00:00Z");
+  const day = Math.floor((d2 - d1) / 86400000) + 1;
+  return { day, month: chosen.month, year: chosen.year, label: `${day} ${chosen.month} ${chosen.year} هـ` };
+}
+
+const FORBIDDEN = new Set(["2027-03-09", "2027-05-16", "2027-05-17", "2027-05-18", "2027-05-19"]);
+const ALL_DAYS_2027 = {};
+let selectedYear = 2027;
+const FASTING_EVENTS = [];
+
+function buildYear(year) {
+  selectedYear = year;
+  Object.keys(ALL_DAYS_2027).forEach(k => delete ALL_DAYS_2027[k]);
+  FASTING_EVENTS.length = 0;
+for (let m = 0; m < 12; m++) {
+  const daysInMonth = new Date(selectedYear, m + 1, 0).getDate();
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dateObj = new Date(selectedYear, m, d);
+    const dStr = `${selectedYear}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    const hijri = getHijriDate(dStr);
+    const dow = dateObj.getDay(); // 0=Sun, 1=Mon, 4=Thu
+    const isForbidden = hijri.month === "شوال" && hijri.day === 1 || hijri.month === "ذو الحجة" && hijri.day >= 10 && hijri.day <= 13;
+    const isRamadan = (hijri.month === "رمضان");
+
+    const tags = [];
+    const types = new Set();
+
+    if (isForbidden) {
+      tags.push({ text: hijri.month === "شوال" ? "عيد الفطر (يحرم صيامه)" : (hijri.day === 10 ? "عيد الأضحى (يحرم صيامه)" : "أيام التشريق (يحرم صيامها)"), cls: "forbidden" });
+    } else {
+      if (isRamadan) {
+        tags.push({ text: `صيام رمضان (${hijri.day} رمضان)`, cls: "b-ramadan" });
+        types.add("ramadan");
+      } else {
+        if (dow === 1) { tags.push({ text: "صيام الاثنين", cls: "b-mon-thu" }); types.add("monthu"); }
+        if (dow === 4) { tags.push({ text: "صيام الخميس", cls: "b-mon-thu" }); types.add("monthu"); }
+      }
+
+      if ([13, 14, 15].includes(hijri.day)) {
+        tags.push({ text: "الأيام البيض", cls: "b-white" });
+        types.add("white");
+      }
+
+      if (hijri.month === "شوال" && hijri.day >= 2 && hijri.day <= 7) {
+        tags.push({ text: `الست من شوال (${hijri.day - 1}/6)`, cls: "b-season" });
+        types.add("season");
+      }
+      if (hijri.month === "ذو الحجة" && hijri.day >= 1 && hijri.day <= 8) {
+        tags.push({ text: `عشر ذي الحجة (${hijri.day} ذو الحجة)`, cls: "b-season" });
+        types.add("season");
+      }
+      if (hijri.month === "ذو الحجة" && hijri.day === 9) {
+        tags.push({ text: "يوم عرفة", cls: "b-season" });
+        types.add("season");
+      }
+      if (hijri.month === "محرم" && hijri.day === 9) {
+        tags.push({ text: "يوم تاسوعاء", cls: "b-season" });
+        types.add("season");
+      }
+      if (hijri.month === "محرم" && hijri.day === 10) {
+        tags.push({ text: "يوم عاشوراء", cls: "b-season" });
+        types.add("season");
+      }
+      if (hijri.month === "محرم" && hijri.day === 11) {
+        tags.push({ text: "11 محرم (بعد عاشوراء)", cls: "b-season" });
+        types.add("season");
+      }
+    }
+
+    const record = { dateStr: dStr, dateObj, month: m + 1, day: d, dow, hijri, isForbidden, isRamadan, tags, types };
+    ALL_DAYS_2027[dStr] = record;
+    if (!isForbidden && tags.length > 0) {
+      FASTING_EVENTS.push(record);
+    }
+  }
+}
+
+}
+buildYear(selectedYear);
+
+// 4. State & Initialization
+function loadCompleted() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(`fasting${selectedYear}_done`) || "[]");
+    return new Set(Array.isArray(saved) ? saved.filter(d => typeof d === "string" && ALL_DAYS_2027[d] && !ALL_DAYS_2027[d].isForbidden && ALL_DAYS_2027[d].tags.length) : []);
+  } catch (error) {
+    console.warn("تعذر قراءة سجل الصيام", error);
+    return new Set();
+  }
+}
+let completedSet = loadCompleted();
+let activeTypeFilter = "all";
+let currentCalMonth = 1; // 1..12
+
+const countrySelect = document.getElementById("countrySelect");
+const citySelect = document.getElementById("citySelect");
+
+ARAB_DATA.forEach((c, idx) => {
+  const opt = document.createElement("option");
+  opt.value = idx;
+  opt.textContent = c.country;
+  countrySelect.appendChild(opt);
+});
+
+function populateCities() {
+  const cIdx = countrySelect.value;
+  citySelect.innerHTML = "";
+  ARAB_DATA[cIdx].cities.forEach((city, idx) => {
+    const opt = document.createElement("option");
+    opt.value = idx;
+    opt.textContent = city.name;
+    citySelect.appendChild(opt);
+  });
+  updateAllViews();
+}
+
+countrySelect.addEventListener("change", populateCities);
+citySelect.addEventListener("change", updateAllViews);
+document.getElementById("suhoorMins").addEventListener("change", updateAllViews);
+
+function getSelectedLocation() {
+  const c = ARAB_DATA[countrySelect.value];
+  const city = c.cities[citySelect.value];
+  return { country: c.country, zone: c.zone, tz: c.tz, fajrAngle: c.fajr, ishaAngle: c.isha, city: city.name, lat: city.lat, lon: city.lon };
+}
+
+function toggleCompleted(dStr) {
+  if (completedSet.has(dStr)) completedSet.delete(dStr);
+  else completedSet.add(dStr);
+  try {
+    localStorage.setItem(`fasting${selectedYear}_done`, JSON.stringify([...completedSet]));
+  } catch (error) {
+    console.warn("تعذر حفظ سجل الصيام", error);
+    alert("تعذر حفظ التقدم على الجهاز. تحقق من إعدادات التخزين.");
+  }
+  updateStats();
+  renderList();
+}
+
+function updateStats() {
+  const total = FASTING_EVENTS.length;
+  const done = completedSet.size;
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+  document.getElementById("progressText").textContent = `${done} / ${total} يوم (${pct}%)`;
+  document.getElementById("progressBar").style.width = `${pct}%`;
+  updateDetailedStats();
+}
+
+// V9: monthly and yearly progress, using the existing unique event dates.
+const statsMonth = document.getElementById("statsMonth");
+const statsMonthNames = ["جانفي", "فيفري", "مارس", "أفريل", "ماي", "جوان", "جويلية", "أوت", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+statsMonthNames.forEach((name, i) => {
+  const option = document.createElement("option");
+  option.value = String(i + 1); option.textContent = name; statsMonth.appendChild(option);
+});
+statsMonth.value = String(new Date().getMonth() + 1);
+statsMonth.addEventListener("change", updateDetailedStats);
+function updateDetailedStats() {
+  const month = Number(statsMonth.value);
+  const events = FASTING_EVENTS.filter(ev => ev.month === month);
+  const done = events.filter(ev => completedSet.has(ev.dateStr)).length;
+  const total = events.length;
+  const pct = total ? Math.round(100 * done / total) : 0;
+  const yearDone = FASTING_EVENTS.filter(ev => completedSet.has(ev.dateStr)).length;
+  const yearTotal = FASTING_EVENTS.length;
+  const yearPct = yearTotal ? Math.round(100 * yearDone / yearTotal) : 0;
+  document.getElementById("monthlyStats").textContent = `هذا الشهر: ${done} / ${total} يوم (${pct}%)`;
+  document.getElementById("monthlyBar").style.width = `${pct}%`;
+  document.getElementById("yearlyStats").textContent = `سنة ${selectedYear}: ${yearDone} / ${yearTotal} يوم (${yearPct}%)`;
+  const badge = yearDone >= 30 ? "30 يوماً مسجلاً" : yearDone >= 10 ? "10 أيام مسجلة" : yearDone >= 5 ? "5 أيام مسجلة" : yearDone >= 1 ? "أول يوم مسجل" : "لا توجد إنجازات مسجلة بعد";
+  document.getElementById("milestoneStats").textContent = `🏅 ${badge}`;
+}
+
+function setTypeFilter(type, btn) {
+  activeTypeFilter = type;
+  document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderList();
+}
+
+function switchTab(tabName, btn) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  ["list", "calendar", "adhkar"].forEach(t => {
+    document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName);
+  });
+  if (tabName === "calendar") renderCalendar();
+}
+
+function renderList() {
+  const mFilter = document.getElementById("monthFilter").value;
+  const loc = getSelectedLocation();
+  const suhoorOffset = parseInt(document.getElementById("suhoorMins").value) || 60;
+  const container = document.getElementById("eventList");
+  container.innerHTML = "";
+
+  const filtered = FASTING_EVENTS.filter(ev => {
+    if (mFilter !== "all" && String(ev.month) !== mFilter) return false;
+    if (activeTypeFilter !== "all" && !ev.types.has(activeTypeFilter)) return false;
+    return true;
+  });
+
+  filtered.forEach(ev => {
+    const prevDate = new Date(ev.dateObj.getTime() - 86400000);
+    const prevTimes = prayerTimesFor(prevDate, loc);
+    const dayTimes = prayerTimesFor(ev.dateObj, loc);
+    const isDone = completedSet.has(ev.dateStr);
+
+    const card = document.createElement("div");
+    card.className = "event-card" + (isDone ? " completed" : "");
+    card.innerHTML = `
+      <div class="event-date">
+        <div class="greg">${ARABIC_DAYS[ev.dow]} ${ev.day} ${ARABIC_MONTHS[ev.month - 1]}</div>
+        <div class="hijri">${ev.hijri.label}</div>
+      </div>
+      <div class="event-info">
+        <div class="badges">
+          ${ev.tags.map(t => `<span class="badge ${t.cls}">${t.text}</span>`).join("")}
+        </div>
+        <div class="times-row">
+          <span>🌙 عشاء الليلة السابقة: <strong>${fmtMins(prevTimes.isha)}</strong></span>
+          <span>⏰ تنبيه السحور: <strong>${fmtMins(dayTimes.fajr - suhoorOffset)}</strong></span>
+          <span>🌅 الفجر: <strong>${fmtMins(dayTimes.fajr)}</strong></span>
+          <span>🌇 الإفطار (المغرب): <strong>${fmtMins(dayTimes.maghrib)}</strong></span>
+        </div>
+      </div>
+      <div class="check-done" onclick="toggleCompleted('${ev.dateStr}')">
+        ${isDone ? "✓ تم الصيام" : "○ تحديد كمنجز"}
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function changeCalMonth(delta) {
+  currentCalMonth += delta;
+  if (currentCalMonth < 1) currentCalMonth = 12;
+  if (currentCalMonth > 12) currentCalMonth = 1;
+  renderCalendar();
+}
+
+function renderCalendar() {
+  document.getElementById("calMonthTitle").textContent = `${ARABIC_MONTHS[currentCalMonth - 1]} ${selectedYear} م`;
+  const grid = document.getElementById("calGrid");
+  grid.innerHTML = "";
+
+  ARABIC_DAYS.forEach(dName => {
+    const h = document.createElement("div");
+    h.className = "cal-day-name";
+    h.textContent = dName;
+    grid.appendChild(h);
+  });
+
+  const firstDow = new Date(selectedYear, currentCalMonth - 1, 1).getDay();
+  for (let i = 0; i < firstDow; i++) {
+    const empty = document.createElement("div");
+    empty.className = "cal-cell empty";
+    grid.appendChild(empty);
+  }
+
+  const daysInMonth = new Date(selectedYear, currentCalMonth, 0).getDate();
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dStr = `${selectedYear}-${String(currentCalMonth).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    const rec = ALL_DAYS_2027[dStr];
+    const cell = document.createElement("div");
+    let cls = "cal-cell";
+    if (rec.isForbidden) cls += " forbidden";
+    else if (rec.isRamadan) cls += " ramadan";
+    else if (rec.tags.length > 0) cls += " fasting";
+
+    cell.className = cls;
+    cell.innerHTML = `
+      <div class="cal-top">
+        <span>${d}</span>
+        <span class="cal-hijri">${rec.hijri.day} ${rec.hijri.month}</span>
+      </div>
+      <div>
+        ${rec.tags.map(t => `<div class="cal-tag">${t.text}</div>`).join("")}
+      </div>
+    `;
+    grid.appendChild(cell);
+  }
+}
+
+// 5. Live Countdown Timer
+function updateCountdown() {
+  const now = new Date();
+  const loc = getSelectedLocation();
+  // Convert the selected city's local clock time to an absolute instant.
+  function cityTime(ev, minutes) {
+    return new Date(localDateUTC(ev.dateObj, minutes, loc));
+  }
+  // Do not wrap back to the first event after the end of the year.
+  let targetEv = FASTING_EVENTS.find(ev => {
+    const times = prayerTimesFor(ev.dateObj, loc);
+    const maghribDate = cityTime(ev, times.maghrib);
+    return maghribDate > now;
+  });
+  if (!targetEv) {
+    document.getElementById("nextEventTitle").textContent = "لا توجد مواعيد صيام قادمة في التقويم المختار";
+    document.getElementById("countdownDisplay").textContent = "-- : -- : --";
+    document.getElementById("nextEventDetails").textContent = "";
+    return;
+  }
+
+  const times = prayerTimesFor(targetEv.dateObj, loc);
+  const fajrDate = cityTime(targetEv, times.fajr);
+  const maghribDate = cityTime(targetEv, times.maghrib);
+
+  let targetTime, label;
+  if (now < fajrDate) {
+    targetTime = fajrDate;
+    label = `المتبقي لأذان الفجر (${targetEv.tags.map(t => t.text).join(" + ")})`;
+  } else {
+    targetTime = maghribDate;
+    label = `المتبقي للإفطار وأذان المغرب (${targetEv.tags.map(t => t.text).join(" + ")})`;
+  }
+
+  const diff = Math.max(0, targetTime - now);
+  const days = Math.floor(diff / 86400000);
+  const hrs = Math.floor((diff % 86400000) / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  const secs = Math.floor((diff % 60000) / 1000);
+
+  document.getElementById("nextEventTitle").textContent = label;
+  document.getElementById("countdownDisplay").textContent =
+    `${days > 0 ? days + " يوم و " : ""}${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  document.getElementById("nextEventDetails").textContent =
+    `${ARABIC_DAYS[targetEv.dow]} ${targetEv.day} ${ARABIC_MONTHS[targetEv.month - 1]} ${selectedYear} (${targetEv.hijri.label}) — ${loc.city}`;
+}
+
+// 6. Export ICS & CSV
+function downloadICS() {
+  const loc = getSelectedLocation();
+  const suhoorOffset = parseInt(document.getElementById("suhoorMins").value) || 60;
+  const useIsha = document.getElementById("alarmIsha").checked;
+  const useSuhoor = document.getElementById("alarmSuhoor").checked;
+  const useIftar = document.getElementById("alarmIftar").checked;
+
+  const lines = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Fasting Calendar Arab World//AR",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
+    `X-WR-CALNAME:تقويم الصيام ${selectedYear} - ${loc.city} (${loc.country})`
+  ];
+
+  const dtstamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+
+  FASTING_EVENTS.forEach(ev => {
+    const prevDate = new Date(ev.dateObj.getTime() - 86400000);
+    const prevTimes = prayerTimesFor(prevDate, loc);
+    const dayTimes = prayerTimesFor(ev.dateObj, loc);
+
+    // Timed events use UTC instants, independent of the importing device's zone.
+    const stamp = ms => new Date(ms).toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+    const escapeICS = value => String(value).replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/;/g, "\\;").replace(/,/g, "\\,");
+    const start = localDateUTC(ev.dateObj, dayTimes.fajr, loc);
+    const end = localDateUTC(ev.dateObj, dayTimes.maghrib, loc);
+    const summary = ev.tags.map(t => t.text).join(" + ");
+    const desc = `${ev.hijri.label} | العشاء: ${fmtMins(prevTimes.isha)} | السحور: ${fmtMins(dayTimes.fajr - suhoorOffset)} | الفجر: ${fmtMins(dayTimes.fajr)} | المغرب: ${fmtMins(dayTimes.maghrib)} (${loc.city})`;
+    lines.push(
+      "BEGIN:VEVENT",
+      `UID:fasting-${ev.dateStr}-${loc.city}@calendar`,
+      `DTSTAMP:${dtstamp}`,
+      `DTSTART:${stamp(start)}`,
+      `DTEND:${stamp(end)}`,
+      `SUMMARY:${escapeICS(summary)}`,
+      `DESCRIPTION:${escapeICS(desc)}`,
+      "TRANSP:TRANSPARENT"
+    );
+    function alarm(at, message) {
+      const minutes = Math.round((at - start) / 60000);
+      const trigger = minutes === 0 ? "PT0M" : `${minutes < 0 ? "-" : ""}PT${Math.abs(minutes)}M`;
+      lines.push("BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${escapeICS(message)}`, `TRIGGER:${trigger}`, "END:VALARM");
+    }
+    if (useIsha) alarm(localDateUTC(prevDate, prevTimes.isha, loc), `تذكير العشاء: غداً ${summary}`);
+    if (useSuhoor) alarm(start - suhoorOffset * 60000, `تذكير السحور: ${summary}`);
+    if (useIftar) alarm(end, `موعد الإفطار: ${summary}`);
+
+    lines.push("END:VEVENT");
+  });
+
+  lines.push("END:VCALENDAR");
+  triggerDownload(lines.join("\r\n") + "\r\n", `fasting_${selectedYear}_${loc.city}.ics`, "text/calendar;charset=utf-8");
+}
+
+function downloadCSV() {
+  const loc = getSelectedLocation();
+  const suhoorOffset = parseInt(document.getElementById("suhoorMins").value) || 60;
+  const rows = [["التاريخ الميلادي", "اليوم", "التاريخ الهجري", "المناسبة", "عشاء الليلة السابقة", "تنبيه السحور", "الفجر", "الإفطار (المغرب)"]];
+
+  FASTING_EVENTS.forEach(ev => {
+    const prevDate = new Date(ev.dateObj.getTime() - 86400000);
+    const prevTimes = prayerTimesFor(prevDate, loc);
+    const dayTimes = prayerTimesFor(ev.dateObj, loc);
+
+    rows.push([
+      ev.dateStr,
+      ARABIC_DAYS[ev.dow],
+      ev.hijri.label,
+      ev.tags.map(t => t.text).join(" + "),
+      fmtMins(prevTimes.isha),
+      fmtMins(dayTimes.fajr - suhoorOffset),
+      fmtMins(dayTimes.fajr),
+      fmtMins(dayTimes.maghrib)
+    ]);
+  });
+
+  const csvContent = "\uFEFF" + rows.map(r => r.map(v => `"${v}"`).join(",")).join("\n");
+  triggerDownload(csvContent, `fasting_${selectedYear}_${loc.city}.csv`, "text/csv;charset=utf-8");
+}
+
+function triggerDownload(content, filename, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// V8: Ramadan status for the selected Gregorian year and city.
+function updateRamadan() {
+  const el = document.getElementById("ramadanStatus");
+  const days = Object.values(ALL_DAYS_2027).filter(d => d.isRamadan);
+  if (!days.length) { el.textContent = "لا توجد أيام رمضان في السنة المختارة."; return; }
+  const loc = getSelectedLocation(), now = Date.now();
+  const first = days[0], last = days[days.length - 1];
+  const start = localDateUTC(first.dateObj, 0, loc);
+  const endDate = new Date(last.dateObj); endDate.setDate(endDate.getDate() + 1);
+  const end = localDateUTC(endDate, 0, loc);
+  if (now >= end) { el.textContent = "انتهى رمضان في السنة المختارة حسب التقويم التقديري."; return; }
+  if (now >= start) {
+    const current = days.find(d => {
+      const next = new Date(d.dateObj); next.setDate(next.getDate() + 1);
+      return now < localDateUTC(next, 0, loc);
+    });
+    el.textContent = "رمضان مبارك — اليوم " + (current ? current.hijri.day : "") + " من رمضان.";
+    return;
+  }
+  const seconds = Math.max(0, Math.floor((start - now) / 1000));
+  const d = Math.floor(seconds / 86400), h = Math.floor(seconds % 86400 / 3600);
+  const m = Math.floor(seconds % 3600 / 60), sec = seconds % 60;
+  const pad = n => String(n).padStart(2, "0");
+  el.textContent = `باقي ${d} يوم و ${pad(h)}:${pad(m)}:${pad(sec)} — ${first.dateStr} (${loc.city})`;
+}
+
+function updateAllViews() {
+  updateRamadan();
+  updateStats();
+  renderList();
+  renderCalendar();
+  updateCountdown();
+}
+
+const yearSelect = document.getElementById("yearSelect");
+for (let y = 2026; y <= 2040; y++) {
+  const opt = document.createElement("option"); opt.value = y; opt.textContent = y; yearSelect.appendChild(opt);
+}
+yearSelect.value = String(selectedYear);
+yearSelect.addEventListener("change", () => {
+  buildYear(Number(yearSelect.value));
+  completedSet = loadCompleted();
+  currentCalMonth = 1;
+  updateAllViews();
+});
+populateCities();
+setInterval(updateCountdown, 1000);
+setInterval(updateRamadan, 1000);
+updateRamadan();
+
+// V6: theme preference and optional nearest-city selection.
+(function () {
+  const root = document.documentElement;
+  const theme = document.getElementById("themeToggle");
+  function applyTheme(dark) {
+    root.dataset.theme = dark ? "dark" : "light";
+    theme.setAttribute("aria-pressed", String(dark));
+    theme.textContent = dark ? "الوضع النهاري" : "الوضع الليلي";
+  }
+  let saved = null;
+  try { saved = localStorage.getItem("fasting_theme"); } catch (_) {}
+  applyTheme(saved === "dark");
+  theme.addEventListener("click", () => {
+    const dark = root.dataset.theme !== "dark";
+    applyTheme(dark);
+    try { localStorage.setItem("fasting_theme", dark ? "dark" : "light"); } catch (_) {}
+  });
+  const button = document.getElementById("locateCity");
+  const status = document.getElementById("locationStatus");
+  button.addEventListener("click", () => {
+    if (!navigator.geolocation) { status.textContent = "تحديد الموقع غير مدعوم."; return; }
+    button.disabled = true;
+    status.textContent = "جاري تحديد الموقع...";
+    navigator.geolocation.getCurrentPosition(pos => {
+      const lat = pos.coords.latitude, lon = pos.coords.longitude;
+      let best = null;
+      const rad = x => x * Math.PI / 180;
+      ARAB_DATA.forEach((c, ci) => c.cities.forEach((city, si) => {
+        const a = Math.sin(rad(city.lat-lat)/2)**2 +
+          Math.cos(rad(lat))*Math.cos(rad(city.lat))*Math.sin(rad(city.lon-lon)/2)**2;
+        if (!best || a < best.a) best = {ci, si, a, city, country:c.country};
+      }));
+      if (best) {
+        const km = 6371 * 2 * Math.asin(Math.sqrt(Math.min(1,best.a)));
+        if (km > 150) status.textContent = "لا توجد مدينة مدعومة قريبة؛ اختاري المدينة يدوياً.";
+        else {
+          countrySelect.value = String(best.ci);
+          populateCities();
+          citySelect.value = String(best.si);
+          updateAllViews();
+          status.textContent = "أقرب مدينة مدعومة: " + best.city.name + "، " + best.country + " (حوالي " + Math.round(km) + " كم). المواقيت تخص المدينة.";
+        }
+      }
+      button.disabled = false;
+    }, () => {
+      status.textContent = "تعذر تحديد الموقع. يمكنك اختيار المدينة يدوياً.";
+      button.disabled = false;
+    }, {timeout:10000, maximumAge:300000, enableHighAccuracy:false});
+  });
+})();
+
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+ window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(err => console.warn("Offline setup failed", err)));
+}
+</script>
+<script>
+// Place the signed Android APK beside index.html as app.apk before publishing.
+document.getElementById("apkDownload").addEventListener("click", async function () {
+  const status = document.getElementById("apkStatus");
+  this.disabled = true;
+  status.textContent = "جاري التحقق من ملف التطبيق...";
+  try {
+    const url = new URL("./app.apk", location.href);
+    const response = await fetch(url, {method:"HEAD", cache:"no-store"});
+    const type = (response.headers.get("content-type") || "").toLowerCase();
+    if (!response.ok || type.includes("text/html")) throw new Error("APK unavailable");
+    const a = document.createElement("a");
+    a.href = url.href; a.download = "app.apk"; document.body.appendChild(a); a.click(); a.remove();
+    status.textContent = "بدأ طلب التحميل.";
+  } catch (_) {
+    status.textContent = "ملف APK غير متوفر حالياً. يمكنك تثبيت نسخة الويب من قائمة المتصفح.";
+  } finally { this.disabled = false; }
+});
+</script>
+</body>
+</html>
